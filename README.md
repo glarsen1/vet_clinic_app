@@ -2,9 +2,11 @@
 
 ## Overview
 
-This project implements a **menu-driven clinic management system** in C++11+. It allows the user to manage **patients (pets)** and schedule **consultations, surgeries, and hospitalizations**. The program is structured using **object-oriented programming principles**, with separate classes for each entity and a main `Clinic` class that orchestrates the workflow.
+This project implements a **menu-driven clinic management system** in C++. It allows the user to manage **patients (pets)** and schedule **consultations, surgeries, and hospitalizations**. The program is structured using **object-oriented programming principles**, with separate classes for each entity and a main `Clinic` class that orchestrates the workflow.
 
 The system is designed for **interactive console use** and demonstrates core C++ concepts such as classes, lists, input validation, and modular design.
+
+**Note:** This project requires **C++11 or later**, mainly for `<cstdint>` and fixed-width integer types (`int32_t`, `INT32_MIN`, `INT32_MAX`).
 
 ---
 
@@ -119,7 +121,7 @@ ClinicManagement/
 ## How to Compile and Run
 
 ```bash
-g++ main.cpp Clinic.cpp Patient.cpp Consultation.cpp Surgery.cpp Hospitalization.cpp Date.cpp -o ClinicApp
+g++ -std=c++11 main.cpp Clinic.cpp Patient.cpp Consultation.cpp Surgery.cpp Hospitalization.cpp Date.cpp -o ClinicApp
 ./ClinicApp
 ```
 
@@ -133,9 +135,13 @@ g++ main.cpp Clinic.cpp Patient.cpp Consultation.cpp Surgery.cpp Hospitalization
 * Currently designed for **console interaction**.
 * Patient selection is done using a simple **linear search**.
 * `Date` class included for potential future use in scheduling.
+* **C++11 or later is required** due to `<cstdint>` and fixed-width integer usage.
 
 ---
 
 ## License
 
 This project is open for personal or educational use.
+
+ct is open for personal or educational use.
+
