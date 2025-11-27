@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project implements a **menu-driven clinic management system** in C++. It allows the user to manage **patients (pets)** and schedule **consultations, surgeries, and hospitalizations**. The program is structured using **object-oriented programming principles**, with separate classes for each entity and a main `Clinic` class that orchestrates the workflow.
+This project implements a **menu-driven clinic management system** in C++11+. It allows the user to manage **patients (pets)** and schedule **consultations, surgeries, and hospitalizations**. The program is structured using **object-oriented programming principles**, with separate classes for each entity and a main `Clinic` class that orchestrates the workflow.
 
 The system is designed for **interactive console use** and demonstrates core C++ concepts such as classes, lists, input validation, and modular design.
 
