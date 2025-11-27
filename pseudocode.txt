@@ -1,0 +1,266 @@
+1. main.cpp
+   Purpose: Entry point of the program, starts the interactive clinic application.
+
+   Pseudocode Plan:
+
+   START main
+       CREATE a Clinic object
+       CALL clinic.run() to start interactive menu
+   END main
+
+
+   Data Structures: None specific here, just creates the Clinic object.
+
+   Reasoning: main() is minimal because all functionality is encapsulated in the Clinic class.
+
+
+2. Clinic.h / Clinic.cpp
+
+Purpose: Core of the program, manages patients, consultations, surgeries, hospitalizations, and the interactive menu.
+
+Pseudocode Plan:
+
+CLASS Clinic:
+    ATTRIBUTES:
+        list of Patient objects
+        list of Consultation objects
+        list of Surgery objects
+        list of Hospitalization objects
+
+    METHODS:
+
+    Clinic() 
+        PRINT welcome message
+
+    ~Clinic() 
+        CLEANUP if needed (currently nothing special)
+
+    run()
+        LOOP until exit
+            DISPLAY menu options:
+                1. Register Patient
+                2. Schedule Consultation
+                3. Schedule Surgery
+                4. Schedule Hospitalization
+                5. List All
+                6. Exit
+            READ choice from user
+            SWITCH based on choice:
+                CALL corresponding method
+
+    registerPatient()
+        CREATE new Patient object (prompts user for info)
+        ADD to patients list
+
+    listPatients()
+        FOR each patient in patients list
+            CALL patient.list()
+        PRINT total number of patients
+
+    scheduleConsultation()
+        IF no patients
+            PRINT message
+            RETURN
+        CALL choosePatient() to select a patient
+        CREATE new Consultation object (prompts user)
+        SET patient name
+        ADD to consultations list
+
+    scheduleSurgery()
+        SAME as scheduleConsultation, but with Surgery object
+
+    scheduleHospitalization()
+        SAME as scheduleConsultation, but with Hospitalization object
+
+    listAll()
+        CALL listPatients()
+        FOR each Consultation, Surgery, Hospitalization list
+            CALL list() on each item
+            PRINT totals
+
+    choosePatient()
+        FOR each patient in patients list
+            ASK user if this patient should be chosen
+            IF yes
+                RETURN iterator to patient
+        RETURN first patient by default
+
+    readInt(prompt, min, max)
+        LOOP until valid input:
+            PROMPT user
+            IF value in range
+                RETURN value
+            ELSE
+                PRINT error
+
+
+Data Structures:
+
+std::list<Patient>: Allows easy insertion and iteration for patients.
+
+std::list<Consultation/Surgery/Hospitalization>: Tracks each scheduled procedure.
+Why lists: Ordering matters, frequent insertions, no random access required, iterators work well for selection.
+
+3. Patient.h / Patient.cpp
+Purpose: Represents a clinic patient (pet) and stores details about them.
+
+Pseudocode Plan:
+CLASS Patient:
+    ATTRIBUTES:
+        name
+        ownerName
+        phone
+        species ("Dog" or "Cat")
+        breed
+        age
+
+    METHODS:
+        Patient() 
+            PROMPT user for each attribute
+
+        ~Patient()
+            NOTHING special
+
+        getName()
+            RETURN name
+
+        list()
+            PRINT all patient attributes
+
+
+Data Structures:
+Strings for text fields, long for phone number, int for age.
+Reasoning: Simple class to encapsulate patient data. Constructor directly asks for input to simplify object creation.
+
+4. Consultation.h / Consultation.cpp
+Purpose: Represents a consultation scheduled for a patient.
+
+Pseudocode Plan:
+CLASS Consultation:
+    ATTRIBUTES:
+        patientName
+        reason
+        doctor
+
+    METHODS:
+        Consultation()
+            PROMPT user for reason and doctor
+
+        ~Consultation()
+            NOTHING special
+
+        setPatientName(name)
+            STORE patientName
+
+        list()
+            PRINT patientName, reason, doctor
+
+
+Data Structures: Strings only.
+Reasoning: Lightweight object, patient association via name only.
+
+
+5. Surgery.h / Surgery.cpp
+Purpose: Represents a surgery scheduled for a patient.
+
+Pseudocode Plan:
+Similar to Consultation:
+CLASS Surgery:
+    ATTRIBUTES:
+        patientName
+        reason
+        doctor
+
+    METHODS:
+        Surgery()
+            PROMPT user for reason and doctor
+
+        setPatientName(name)
+            STORE patientName
+
+        list()
+            PRINT patientName, reason, doctor
+
+
+Data Structures: Strings.
+Reasoning: Same as Consultation, just another type of procedure.
+
+
+6. Hospitalization.h / Hospitalization.cpp
+Purpose: Represents a hospitalization for a patient.
+
+Pseudocode Plan:
+Similar structure to Consultation and Surgery:
+CLASS Hospitalization:
+    ATTRIBUTES:
+        patientName
+        reason
+        doctor
+
+    METHODS:
+        Hospitalization()
+            PROMPT user for reason and doctor
+
+        setPatientName(name)
+            STORE patientName
+
+        list()
+            PRINT patientName, reason, doctor
+
+
+Data Structures: Strings.
+Reasoning: Encapsulates hospitalization information separately.
+
+
+7. Date.h / Date.cpp
+Purpose: Represents a date with validation and printing. (Not fully integrated in clinic yet.)
+
+Pseudocode Plan:
+CLASS Date:
+    ATTRIBUTES:
+        y_ (year)
+        m_ (month)
+        d_ (day)
+
+    METHODS:
+        Date()
+            SET y_, m_, d_ to 0
+
+        Date(year, month, day)
+            STORE parameters
+
+        year()/month()/day()
+            RETURN corresponding field
+
+        setYear(y)/setMonth(m)/setDay(d)
+            UPDATE fields
+
+        isValid()
+            CHECK y_ > 0, 1 <= m_ <= 12, 1 <= d_ <= 31
+            RETURN true/false
+
+        print(os)
+            PRINT in YYYY-MM-DD format
+
+
+Data Structures: Integers for date fields.
+Reasoning: Simple date representation with basic validation; could later be used for appointment scheduling.
+
+
+Overall Architecture
+   Data Flow:
+
+   -Clinic holds all lists of objects.
+   -Patient objects are created first.
+   -Consultations, surgeries, hospitalizations reference patient by name.
+   -Menu-driven interface handles object creation and listing.
+
+    Key Algorithms:
+    -Menu loop with switch for user choices.
+    -Linear search for patient selection in choosePatient().
+    -Input validation via readInt().
+
+    Design Decisions:
+    -Use std::list for flexibility in insertion and iteration.
+    -Separate classes for each type of medical record to keep concerns separated.
+    -Minimal inheritance (all are separate classes).
